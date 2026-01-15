@@ -1,0 +1,31 @@
+In this scenario, a new employee with the username researcher9 joins an organization. You have to add them to the system and continue to manage their access during their time with the organization.
+
+Here’s how you’ll do this task: First, you’ll add a new employee to the system and then to their primary group. Second, you’ll make this employee the owner of a file related to a particular project. Third, you’ll add the new employee to a supplementary group. Finally, you’ll delete the employee from the system.
+
+Write a command to add a user called researcher9 to the system.
+- sudo useradd researcher9
+
+Use the usermod command and -g option to add researcher9 to the research_team group as their primary group.
+-sudo usermod -g research_team researcher9
+
+Task 2. Assign file ownership
+The new employee, researcher9, will take responsibility for project_r. In this task, you must make them the owner of the project_r.txt file.
+
+The project_r.txt file is located in the /home/researcher2/projects directory, and owned by the researcher2 user.
+
+Use the chown command to make researcher9 the owner of /home/researcher2/projects/project_r.txt.
+- chown researcher9 /home/researcher2/projects/project_r.txt
+
+Task 3. Add the user to a secondary group
+A couple of months later, this employee's role at the organization has changed, and they are working in both the Research and the Sales departments.
+
+In this task, you must add researcher9 to a secondary group (sales_team). Their primary group is still research_team.
+
+Use the usermod command with the -a and -G options to add researcher9 to the sales_team group as a secondary group.
+-sudo usermod -a -G sales_team researcher9
+
+Task 4. Delete a user
+A year later, researcher9, decided to leave the company. In this task, you must remove them from the system.
+
+Run a command to delete researcher9 from the system:
+sudo userdel researcher9
